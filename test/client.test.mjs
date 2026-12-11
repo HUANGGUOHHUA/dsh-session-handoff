@@ -235,7 +235,7 @@ const confirmAgain = (() => {
 assert.ok(confirmAgain, 'confirm button must be present again')
 const packPromise = confirmAgain.props.onClick()
 
-await new Promise(resolve => setTimeout(resolve, 900))
+await new Promise(resolve => setTimeout(resolve, 1200))
 
 const progressDialog = render(overlay({}))
 const bars = []

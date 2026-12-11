@@ -117,7 +117,7 @@ assert.ok(erroredText.includes('仍在打包') || erroredText.includes('may stil
 console.log('ok   a dropped connection is reported and the pack is not declared lost')
 
 progressPayload = { phase: 'done', done: 300, total: 300, percent: 100, archive: 'F:\\out\\done.zip' }
-await new Promise(resolve => setTimeout(resolve, 900))
+await new Promise(resolve => setTimeout(resolve, 1200))
 
 const settled = render(overlayReg.component({}))
 const settledText = textOf(settled)

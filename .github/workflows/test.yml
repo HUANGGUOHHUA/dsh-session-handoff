@@ -10,6 +10,8 @@ jobs:
   test:
     # The plugin is developed and verified on Windows: it drives 7-Zip and uses
     # directory junctions, so that is where the suite must stay green.
+    # checkout@v7 is required: this repository uses the SHA-256 object format,
+    # which older checkout releases cannot clone (fixed in 6.0.3).
     runs-on: windows-latest
     strategy:
       fail-fast: false
@@ -17,9 +19,9 @@ jobs:
         node: [22, 24]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
 
