@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Conversation & workspace handoff",
+    "description": "One-click pack button at the top-left of a conversation: bundles the current conversation, its workspace and referenced files into a ZIP for another computer.",
+    "detail": "docs/DETAIL.md"
+  }
+}

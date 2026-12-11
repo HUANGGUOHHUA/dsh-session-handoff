@@ -1,0 +1,37 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    # The plugin is developed and verified on Windows: it drives 7-Zip and uses
+    # directory junctions, so that is where the suite must stay green.
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run the test suite
+        run: npm test
+
+      - name: Report the 7-Zip version when it is available
+        shell: pwsh
+        run: |
+          $seven = 'C:\Program Files\7-Zip\7z.exe'
+          if (Test-Path $seven) {
+            & $seven | Select-Object -First 2
+          } else {
+            Write-Host '7-Zip is not installed; the external-engine tests skip themselves.'
+          }

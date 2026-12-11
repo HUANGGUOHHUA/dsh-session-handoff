@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-session-handoff
+      name: 'dsh-session-handoff'
+      config: {}

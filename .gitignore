@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and coverage
+*.log
+coverage/
+.nyc_output/
+
+# Editor state
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# Local artefacts this plugin produces when run in place
+*.zip
+handoff-*/
+.dsh-handoff/
+dsh-handoff-state/
+
+# Environment overrides used by the tests
+.env
+.env.*
