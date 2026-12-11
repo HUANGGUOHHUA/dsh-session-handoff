@@ -13,6 +13,14 @@ globalThis.window = {
   },
 }
 
+// The bundle picks Chinese or English labels from navigator.language, and every
+// assertion below is written against the Chinese labels. Pin the language so a
+// CI machine with an en-US locale cannot change what is being rendered.
+Object.defineProperty(globalThis, 'navigator', {
+  value: { language: 'zh-CN' },
+  configurable: true,
+})
+
 const fakeReact = {
   Fragment: Symbol('Fragment'),
   createElement: (type, props, ...children) => ({ type, props: props ?? {}, children }),

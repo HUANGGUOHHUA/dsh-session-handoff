@@ -26,7 +26,17 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Run the test suite
-        run: npm test
+        shell: pwsh
+        run: |
+          # Keep the tail of the output: workflow logs need repository admin to
+          # download, but a `::error::` annotation is readable through the API.
+          $output = (npm test 2>&1 | Out-String)
+          Write-Host $output
+          if ($LASTEXITCODE -ne 0) {
+            $lines = $output -split "`r?`n" | Where-Object { $_ -match '\S' } | Select-Object -Last 12
+            Write-Host ("::error title=test suite failed::" + ($lines -join ' | '))
+            exit 1
+          }
 
       - name: Report the 7-Zip version when it is available
         shell: pwsh
